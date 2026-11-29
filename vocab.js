@@ -1,8 +1,17 @@
-/* Auto-generated vocabulary decks from revisao_prova1_r.docx & revisao_prova2_r.docx
+/* Auto-generated vocabulary decks from revisao_prova1_r.docx, revisao_prova2_r.docx
+   & revisao_prova3_r.docx
    Added by hand afterwards, and so lost if this file is regenerated:
    很多 and 非常 in prova2 — neither is on the revision sheet, but the exam 2
    listening recordings use both throughout (这间医院有很多非常好的医生);
-   难 坏 累 快乐 还是, at the end of prova2, likewise not on the sheet. */
+   难 坏 累 快乐 还是, at the end of prova2, likewise not on the sheet;
+   吃, at the end of prova3 — the sheet teaches 吃饭 and then 早饭/午饭/晚饭,
+   and 吃早饭 is the chapter-2 pattern those three nouns exist for.
+
+   Eight prova3 entries are words exam 1 or exam 2 already carded: 吃饭 睡觉
+   足球 (exam 1) and 上班 办公室 很多 也 附近 (exam 2).  They are kept, because
+   a deck named "Exam 3 Review" has to be the revision sheet and nothing less;
+   the gloss is the one the prova3 sheet gives.  The listening drill indexes
+   hanzi → decks, so a word in two decks simply belongs to both. */
 const FLASHCARD_DECKS = {
   "prova1": [
     {
@@ -1266,6 +1275,710 @@ const FLASHCARD_DECKS = {
       "pinyin": "Háishi",
       "pt": "ou (em perguntas)",
       "en": "or (in questions)"
+    }
+  ],
+  "prova3": [
+    {
+      "hanzi": "点",
+      "pinyin": "Diǎn",
+      "pt": "hora",
+      "en": "o'clock"
+    },
+    {
+      "hanzi": "分",
+      "pinyin": "Fēn",
+      "pt": "minuto",
+      "en": "minute"
+    },
+    {
+      "hanzi": "半",
+      "pinyin": "Bàn",
+      "pt": "meia hora",
+      "en": "half past"
+    },
+    {
+      "hanzi": "周末",
+      "pinyin": "Zhōumò",
+      "pt": "fim de semana",
+      "en": "weekend"
+    },
+    {
+      "hanzi": "星期",
+      "pinyin": "Xīngqī",
+      "pt": "semana",
+      "en": "week"
+    },
+    {
+      "hanzi": "星期天",
+      "pinyin": "Xīngqītiān",
+      "pt": "domingo",
+      "en": "Sunday"
+    },
+    {
+      "hanzi": "平常日",
+      "pinyin": "Píngchángrì",
+      "pt": "dia de semana (habitualmente)",
+      "en": "weekday"
+    },
+    {
+      "hanzi": "工作日",
+      "pinyin": "Gōngzuòrì",
+      "pt": "dia útil",
+      "en": "working day"
+    },
+    {
+      "hanzi": "起床",
+      "pinyin": "Qǐchuáng",
+      "pt": "levantar (da cama)",
+      "en": "get up"
+    },
+    {
+      "hanzi": "刷牙",
+      "pinyin": "Shuāyá",
+      "pt": "escovar os dentes",
+      "en": "brush one's teeth"
+    },
+    {
+      "hanzi": "吃饭",
+      "pinyin": "Chīfàn",
+      "pt": "comer / fazer refeição",
+      "en": "eat / have a meal"
+    },
+    {
+      "hanzi": "出门",
+      "pinyin": "Chūmén",
+      "pt": "sair de casa",
+      "en": "leave the house"
+    },
+    {
+      "hanzi": "上班",
+      "pinyin": "Shàngbān",
+      "pt": "ir trabalhar",
+      "en": "go to work"
+    },
+    {
+      "hanzi": "回家",
+      "pinyin": "Huíjiā",
+      "pt": "voltar para casa",
+      "en": "go home"
+    },
+    {
+      "hanzi": "洗澡",
+      "pinyin": "Xǐzǎo",
+      "pt": "tomar banho",
+      "en": "take a shower"
+    },
+    {
+      "hanzi": "睡觉",
+      "pinyin": "Shuìjiào",
+      "pt": "dormir",
+      "en": "sleep"
+    },
+    {
+      "hanzi": "号",
+      "pinyin": "Hào",
+      "pt": "dia do mês",
+      "en": "day of the month"
+    },
+    {
+      "hanzi": "日",
+      "pinyin": "Rì",
+      "pt": "dia (data formal)",
+      "en": "day (formal date)"
+    },
+    {
+      "hanzi": "年",
+      "pinyin": "Nián",
+      "pt": "ano",
+      "en": "year"
+    },
+    {
+      "hanzi": "办公室",
+      "pinyin": "Bàngōngshì",
+      "pt": "escritório",
+      "en": "office"
+    },
+    {
+      "hanzi": "健身房",
+      "pinyin": "Jiànshēnfáng",
+      "pt": "academia",
+      "en": "gym"
+    },
+    {
+      "hanzi": "酒店",
+      "pinyin": "Jiǔdiàn",
+      "pt": "hotel",
+      "en": "hotel"
+    },
+    {
+      "hanzi": "酒吧",
+      "pinyin": "Jiǔbā",
+      "pt": "bar",
+      "en": "bar"
+    },
+    {
+      "hanzi": "教堂",
+      "pinyin": "Jiàotáng",
+      "pt": "igreja",
+      "en": "church"
+    },
+    {
+      "hanzi": "广场",
+      "pinyin": "Guǎngchǎng",
+      "pt": "praça",
+      "en": "square"
+    },
+    {
+      "hanzi": "公交车站",
+      "pinyin": "Gōngjiāochēzhàn",
+      "pt": "ponto de ônibus",
+      "en": "bus stop"
+    },
+    {
+      "hanzi": "机场",
+      "pinyin": "Jīchǎng",
+      "pt": "aeroporto",
+      "en": "airport"
+    },
+    {
+      "hanzi": "衣柜",
+      "pinyin": "Yīguì",
+      "pt": "guarda-roupa",
+      "en": "wardrobe"
+    },
+    {
+      "hanzi": "时钟",
+      "pinyin": "Shízhōng",
+      "pt": "relógio",
+      "en": "clock"
+    },
+    {
+      "hanzi": "镜子",
+      "pinyin": "Jìngzi",
+      "pt": "espelho",
+      "en": "mirror"
+    },
+    {
+      "hanzi": "枕头",
+      "pinyin": "Zhěntou",
+      "pt": "travesseiro",
+      "en": "pillow"
+    },
+    {
+      "hanzi": "开关",
+      "pinyin": "Kāiguān",
+      "pt": "interruptor",
+      "en": "switch"
+    },
+    {
+      "hanzi": "窗户",
+      "pinyin": "Chuānghu",
+      "pt": "janela",
+      "en": "window"
+    },
+    {
+      "hanzi": "门",
+      "pinyin": "Mén",
+      "pt": "porta",
+      "en": "door"
+    },
+    {
+      "hanzi": "棒球",
+      "pinyin": "Bàngqiú",
+      "pt": "beisebol",
+      "en": "baseball"
+    },
+    {
+      "hanzi": "篮球",
+      "pinyin": "Lánqiú",
+      "pt": "basquete",
+      "en": "basketball"
+    },
+    {
+      "hanzi": "乒乓球",
+      "pinyin": "Pīngpāngqiú",
+      "pt": "pingue-pongue",
+      "en": "table tennis"
+    },
+    {
+      "hanzi": "网球",
+      "pinyin": "Wǎngqiú",
+      "pt": "tênis",
+      "en": "tennis"
+    },
+    {
+      "hanzi": "足球",
+      "pinyin": "Zúqiú",
+      "pt": "futebol",
+      "en": "football"
+    },
+    {
+      "hanzi": "排球",
+      "pinyin": "Páiqiú",
+      "pt": "vôlei",
+      "en": "volleyball"
+    },
+    {
+      "hanzi": "手球",
+      "pinyin": "Shǒuqiú",
+      "pt": "handebol",
+      "en": "handball"
+    },
+    {
+      "hanzi": "高尔夫球",
+      "pinyin": "Gāo'ěrfūqiú",
+      "pt": "golfe",
+      "en": "golf"
+    },
+    {
+      "hanzi": "打",
+      "pinyin": "Dǎ",
+      "pt": "jogar (com as mãos)",
+      "en": "play (with the hands)"
+    },
+    {
+      "hanzi": "踢",
+      "pinyin": "Tī",
+      "pt": "jogar (com os pés)",
+      "en": "play (with the feet)"
+    },
+    {
+      "hanzi": "做运动",
+      "pinyin": "Zuò yùndòng",
+      "pt": "fazer exercício",
+      "en": "do exercise"
+    },
+    {
+      "hanzi": "蓝色",
+      "pinyin": "Lánsè",
+      "pt": "azul",
+      "en": "blue"
+    },
+    {
+      "hanzi": "咖啡色",
+      "pinyin": "Kāfēisè",
+      "pt": "marrom",
+      "en": "brown"
+    },
+    {
+      "hanzi": "橙色",
+      "pinyin": "Chéngsè",
+      "pt": "laranja",
+      "en": "orange"
+    },
+    {
+      "hanzi": "红色",
+      "pinyin": "Hóngsè",
+      "pt": "vermelho",
+      "en": "red"
+    },
+    {
+      "hanzi": "粉红色",
+      "pinyin": "Fěnhóngsè",
+      "pt": "rosa",
+      "en": "pink"
+    },
+    {
+      "hanzi": "绿色",
+      "pinyin": "Lǜsè",
+      "pt": "verde",
+      "en": "green"
+    },
+    {
+      "hanzi": "黑色",
+      "pinyin": "Hēisè",
+      "pt": "preto",
+      "en": "black"
+    },
+    {
+      "hanzi": "灰色",
+      "pinyin": "Huīsè",
+      "pt": "cinza",
+      "en": "grey"
+    },
+    {
+      "hanzi": "黄色",
+      "pinyin": "Huángsè",
+      "pt": "amarelo",
+      "en": "yellow"
+    },
+    {
+      "hanzi": "白色",
+      "pinyin": "Báisè",
+      "pt": "branco",
+      "en": "white"
+    },
+    {
+      "hanzi": "银色",
+      "pinyin": "Yínsè",
+      "pt": "prata",
+      "en": "silver"
+    },
+    {
+      "hanzi": "金色",
+      "pinyin": "Jīnsè",
+      "pt": "dourado",
+      "en": "gold"
+    },
+    {
+      "hanzi": "紫色",
+      "pinyin": "Zǐsè",
+      "pt": "roxo",
+      "en": "purple"
+    },
+    {
+      "hanzi": "颜色",
+      "pinyin": "Yánsè",
+      "pt": "cor",
+      "en": "colour"
+    },
+    {
+      "hanzi": "跟",
+      "pinyin": "Gēn",
+      "pt": "com (outras pessoas)",
+      "en": "with"
+    },
+    {
+      "hanzi": "自己",
+      "pinyin": "Zìjǐ",
+      "pt": "si mesmo",
+      "en": "oneself"
+    },
+    {
+      "hanzi": "一起",
+      "pinyin": "Yìqǐ",
+      "pt": "junto",
+      "en": "together"
+    },
+    {
+      "hanzi": "着",
+      "pinyin": "Zhe",
+      "pt": "marcador de ação ou estado contínuo",
+      "en": "continuous marker"
+    },
+    {
+      "hanzi": "在做",
+      "pinyin": "Zài zuò",
+      "pt": "estar fazendo (ação em andamento)",
+      "en": "to be doing"
+    },
+    {
+      "hanzi": "每天",
+      "pinyin": "Měitiān",
+      "pt": "todos os dias",
+      "en": "every day"
+    },
+    {
+      "hanzi": "下午",
+      "pinyin": "Xiàwǔ",
+      "pt": "tarde",
+      "en": "afternoon"
+    },
+    {
+      "hanzi": "早饭",
+      "pinyin": "Zǎofàn",
+      "pt": "café da manhã",
+      "en": "breakfast"
+    },
+    {
+      "hanzi": "午饭",
+      "pinyin": "Wǔfàn",
+      "pt": "almoço",
+      "en": "lunch"
+    },
+    {
+      "hanzi": "晚饭",
+      "pinyin": "Wǎnfàn",
+      "pt": "jantar",
+      "en": "dinner"
+    },
+    {
+      "hanzi": "开始",
+      "pinyin": "Kāishǐ",
+      "pt": "começar",
+      "en": "begin"
+    },
+    {
+      "hanzi": "下课",
+      "pinyin": "Xiàkè",
+      "pt": "terminar a aula",
+      "en": "finish class"
+    },
+    {
+      "hanzi": "回",
+      "pinyin": "Huí",
+      "pt": "voltar",
+      "en": "return"
+    },
+    {
+      "hanzi": "来",
+      "pinyin": "Lái",
+      "pt": "vir",
+      "en": "come"
+    },
+    {
+      "hanzi": "上学",
+      "pinyin": "Shàngxué",
+      "pt": "ir para a escola",
+      "en": "go to school"
+    },
+    {
+      "hanzi": "吃点心",
+      "pinyin": "Chī diǎnxin",
+      "pt": "fazer um lanche",
+      "en": "have a snack"
+    },
+    {
+      "hanzi": "洗衣服",
+      "pinyin": "Xǐ yīfu",
+      "pt": "lavar roupa",
+      "en": "do the laundry"
+    },
+    {
+      "hanzi": "买菜",
+      "pinyin": "Mǎi cài",
+      "pt": "comprar alimentos",
+      "en": "buy groceries"
+    },
+    {
+      "hanzi": "打扫房子",
+      "pinyin": "Dǎsǎo fángzi",
+      "pt": "limpar a casa",
+      "en": "clean the house"
+    },
+    {
+      "hanzi": "看书",
+      "pinyin": "Kàn shū",
+      "pt": "ler livros",
+      "en": "read books"
+    },
+    {
+      "hanzi": "喂狗",
+      "pinyin": "Wèi gǒu",
+      "pt": "alimentar o cachorro",
+      "en": "feed the dog"
+    },
+    {
+      "hanzi": "洗车",
+      "pinyin": "Xǐ chē",
+      "pt": "lavar o carro",
+      "en": "wash the car"
+    },
+    {
+      "hanzi": "很多",
+      "pinyin": "Hěnduō",
+      "pt": "muito (grande quantidade)",
+      "en": "a lot of"
+    },
+    {
+      "hanzi": "也",
+      "pinyin": "Yě",
+      "pt": "também",
+      "en": "also"
+    },
+    {
+      "hanzi": "贸易",
+      "pinyin": "Màoyì",
+      "pt": "comércio",
+      "en": "trade"
+    },
+    {
+      "hanzi": "外贸",
+      "pinyin": "Wàimào",
+      "pt": "comércio exterior",
+      "en": "foreign trade"
+    },
+    {
+      "hanzi": "老板",
+      "pinyin": "Lǎobǎn",
+      "pt": "dono da empresa / chefe",
+      "en": "boss"
+    },
+    {
+      "hanzi": "工业区",
+      "pinyin": "Gōngyèqū",
+      "pt": "zona industrial",
+      "en": "industrial district"
+    },
+    {
+      "hanzi": "教室",
+      "pinyin": "Jiàoshì",
+      "pt": "sala de aula",
+      "en": "classroom"
+    },
+    {
+      "hanzi": "操场",
+      "pinyin": "Cāochǎng",
+      "pt": "campo esportivo / pátio escolar",
+      "en": "sports field"
+    },
+    {
+      "hanzi": "实验室",
+      "pinyin": "Shíyànshì",
+      "pt": "laboratório",
+      "en": "laboratory"
+    },
+    {
+      "hanzi": "图书馆",
+      "pinyin": "Túshūguǎn",
+      "pt": "biblioteca",
+      "en": "library"
+    },
+    {
+      "hanzi": "体育馆",
+      "pinyin": "Tǐyùguǎn",
+      "pt": "ginásio esportivo",
+      "en": "gymnasium"
+    },
+    {
+      "hanzi": "游泳池",
+      "pinyin": "Yóuyǒngchí",
+      "pt": "piscina",
+      "en": "swimming pool"
+    },
+    {
+      "hanzi": "宿舍",
+      "pinyin": "Sùshè",
+      "pt": "dormitório",
+      "en": "dormitory"
+    },
+    {
+      "hanzi": "坐",
+      "pinyin": "Zuò",
+      "pt": "sentar",
+      "en": "sit"
+    },
+    {
+      "hanzi": "坐下",
+      "pinyin": "Zuòxià",
+      "pt": "sentar-se",
+      "en": "sit down"
+    },
+    {
+      "hanzi": "躺",
+      "pinyin": "Tǎng",
+      "pt": "deitar",
+      "en": "lie"
+    },
+    {
+      "hanzi": "躺下",
+      "pinyin": "Tǎngxià",
+      "pt": "deitar-se",
+      "en": "lie down"
+    },
+    {
+      "hanzi": "国旗",
+      "pinyin": "Guóqí",
+      "pt": "bandeira nacional",
+      "en": "national flag"
+    },
+    {
+      "hanzi": "小说",
+      "pinyin": "Xiǎoshuō",
+      "pt": "romance (literário)",
+      "en": "novel"
+    },
+    {
+      "hanzi": "上面",
+      "pinyin": "Shàngmiàn",
+      "pt": "em cima",
+      "en": "above / on top"
+    },
+    {
+      "hanzi": "下面",
+      "pinyin": "Xiàmiàn",
+      "pt": "embaixo",
+      "en": "below / underneath"
+    },
+    {
+      "hanzi": "左边",
+      "pinyin": "Zuǒbiān",
+      "pt": "esquerda",
+      "en": "left side"
+    },
+    {
+      "hanzi": "右边",
+      "pinyin": "Yòubiān",
+      "pt": "direita",
+      "en": "right side"
+    },
+    {
+      "hanzi": "北",
+      "pinyin": "Běi",
+      "pt": "norte",
+      "en": "north"
+    },
+    {
+      "hanzi": "南",
+      "pinyin": "Nán",
+      "pt": "sul",
+      "en": "south"
+    },
+    {
+      "hanzi": "东",
+      "pinyin": "Dōng",
+      "pt": "leste",
+      "en": "east"
+    },
+    {
+      "hanzi": "西",
+      "pinyin": "Xī",
+      "pt": "oeste",
+      "en": "west"
+    },
+    {
+      "hanzi": "附近",
+      "pinyin": "Fùjìn",
+      "pt": "perto",
+      "en": "nearby"
+    },
+    {
+      "hanzi": "里面",
+      "pinyin": "Lǐmiàn",
+      "pt": "dentro",
+      "en": "inside"
+    },
+    {
+      "hanzi": "前面",
+      "pinyin": "Qiánmiàn",
+      "pt": "em frente",
+      "en": "in front"
+    },
+    {
+      "hanzi": "对面",
+      "pinyin": "Duìmiàn",
+      "pt": "em frente (do outro lado)",
+      "en": "opposite"
+    },
+    {
+      "hanzi": "后面",
+      "pinyin": "Hòumiàn",
+      "pt": "atrás",
+      "en": "behind"
+    },
+    {
+      "hanzi": "中间",
+      "pinyin": "Zhōngjiān",
+      "pt": "no meio",
+      "en": "in the middle"
+    },
+    {
+      "hanzi": "外面",
+      "pinyin": "Wàimiàn",
+      "pt": "fora",
+      "en": "outside"
+    },
+    {
+      "hanzi": "旁边",
+      "pinyin": "Pángbiān",
+      "pt": "ao lado",
+      "en": "beside"
+    },
+    {
+      "hanzi": "吃",
+      "pinyin": "Chī",
+      "pt": "comer",
+      "en": "eat"
     }
   ]
 };

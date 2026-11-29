@@ -196,11 +196,16 @@
 
       <!-- ── Deck selector ────────────────────────────────── -->
       <section class="card fc-deck-select">
+        <!-- Three decks on one row: the labels lost "Review" when the
+             third arrived, because "Exam 1 Review" at a third of a
+             narrow phone no longer fits without wrapping. -->
         <div class="fc-deck-tabs" role="tablist" aria-label="Deck">
           <button class="fc-deck-tab fc-deck-tab--active" data-deck="prova1"
-                  role="tab" aria-selected="true">Exam 1 Review</button>
+                  role="tab" aria-selected="true">Exam 1</button>
           <button class="fc-deck-tab" data-deck="prova2"
-                  role="tab" aria-selected="false">Exam 2 Review</button>
+                  role="tab" aria-selected="false">Exam 2</button>
+          <button class="fc-deck-tab" data-deck="prova3"
+                  role="tab" aria-selected="false">Exam 3</button>
         </div>
         <div class="fc-controls">
           <span class="fc-counter" id="fcCounter">0 / 0</span>
@@ -285,16 +290,21 @@
 
       <!-- ── Vocabulary scope ─────────────────────────────── -->
       <section class="card ls-setup">
-        <!-- Exam 2 draws on both decks: exam 2 is countries, places and
-             appliances with no pronouns and barely a verb, so it cannot
-             build a sentence on its own.  It still guarantees every
-             phrase contains at least one exam 2 word. -->
+        <!-- Exams 2 and 3 draw on the decks before them as well: exam 2
+             is countries, places and appliances with no pronouns and
+             barely a verb, so it cannot build a sentence on its own, and
+             exam 3 needs 在 and 这 from exam 2 to say where anything is.
+             Each still guarantees every phrase contains at least one word
+             from its own deck. -->
         <div class="ls-scope" role="tablist" aria-label="Vocabulary">
           <button class="ls-scope__btn ls-scope__btn--active" data-scope="prova1"
                   role="tab" aria-selected="true">Exam 1</button>
           <button class="ls-scope__btn" data-scope="prova2"
                   role="tab" aria-selected="false"
                   title="Exam 2 vocabulary, using exam 1 for grammar">Exam 2</button>
+          <button class="ls-scope__btn" data-scope="prova3"
+                  role="tab" aria-selected="false"
+                  title="Exam 3 vocabulary, using exams 1 and 2 for grammar">Exam 3</button>
         </div>
         <div class="fc-controls">
           <span class="fc-counter" id="lsScore">0 correct</span>

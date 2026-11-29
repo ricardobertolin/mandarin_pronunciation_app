@@ -1930,9 +1930,10 @@ tabButtons.forEach(btn =>
 /* ============================================================
    Flashcards  —  see a character, pronounce it
    ============================================================
-   Decks come from vocab.js (FLASHCARD_DECKS): revisão prova 1
-   and prova 2.  Speech recognition is reused via startRecording
-   with a flashcard-specific result handler.
+   Decks come from vocab.js (FLASHCARD_DECKS): revisão prova 1,
+   prova 2 and prova 3.  One tab per deck, read from the markup, so a
+   fourth needs nothing here.  Speech recognition is reused via
+   startRecording with a flashcard-specific result handler.
    ============================================================ */
 const fcDeckTabs    = document.querySelectorAll('.fc-deck-tab');
 const fcCounter     = document.getElementById('fcCounter');
@@ -2133,9 +2134,10 @@ function fcPromptTextRect() {
 
 /* The most demanding cards in *every* deck: the widest characters, and the
    handful with the wordiest answers.  Measuring across all decks rather
-   than the active one is what keeps Exam 1 and Exam 2 exactly the same
-   shape — sized per deck, Exam 2's longer words and wordier glosses gave
-   it a slightly different card.  (Measuring all ~192 cards on every resize
+   than the active one is what keeps the exams exactly the same shape —
+   sized per deck, Exam 2's longer words and wordier glosses gave it a
+   slightly different card, and Exam 3 brought the longest pinyin of the
+   three (gōngjiāochēzhàn).  (Measuring all ~327 cards on every resize
    would just be waste — the tallest answer is always among the longest.) */
 let fcWorstCaseCache = null;
 
@@ -2741,7 +2743,7 @@ function lsCheck() {
 
    So each gets a slot measured once per viewport against the worst
    case, and the worst case is drawn from *every* deck rather than the
-   selected one — the same choice that made exam 1 and exam 2 identical
+   selected one — the same choice that makes the three exams identical
    in the flashcard view. */
 
 /* The most demanding phrase the generator can actually produce, found by

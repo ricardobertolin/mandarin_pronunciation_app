@@ -40,6 +40,9 @@ const PT_IRREGULAR = {
   saber:   ['sei',    'sabe',   'sabemos',   'sabem'],
   querer:  ['quero',  'quer',   'queremos',  'querem'],
   dirigir: ['dirijo', 'dirige', 'dirigimos', 'dirigem'],
+  ler:     ['leio',   'lê',     'lemos',     'leem'],
+  vir:     ['venho',  'vem',    'vimos',     'vêm'],
+  sair:    ['saio',   'sai',    'saímos',    'saem'],
 };
 
 function ptVerb(inf, n) {
@@ -67,6 +70,8 @@ const PT_PAST_IRREGULAR = {
   poder: ['pude',   'pôde',   'pudemos',   'puderam'],
   saber: ['soube',  'soube',  'soubemos',  'souberam'],
   querer:['quis',   'quis',   'quisemos',  'quiseram'],
+  ler:   ['li',     'leu',    'lemos',     'leram'],
+  vir:   ['vim',    'veio',   'vimos',     'vieram'],
 };
 
 function ptPast(inf, n) {
@@ -75,6 +80,18 @@ function ptPast(inf, n) {
   const endings = PT_PAST_ENDINGS[inf.slice(-2)] || PT_PAST_ENDINGS.ar;
   return inf.slice(0, -2) + endings[i];
 }
+
+/* ── Portuguese: gerúndio, for 在 + V ──────────────────────────
+   "está lavando o carro".  Regular across the board once the
+   infinitive's own vowel is known — ler → lendo, ir → indo. */
+const ptGerund = inf =>
+  inf.slice(0, -2) + (inf.endsWith('ar') ? 'ando' : inf.endsWith('er') ? 'endo' : 'indo');
+
+/* ── Portuguese: reflexive pronoun ────────────────────────────
+   起床 is bare in Chinese and reflexive in Portuguese: "me levanto",
+   "se levanta".  Marked on the verb with ptRefl. */
+const PT_REFLEX = ['me', 'se', 'nos', 'se'];
+const ptReflex  = n => PT_REFLEX[PT_PERSON[n] ?? 1];
 
 /* ── English: only the third person singular inflects ────────── */
 const EN_3SG = { have: 'has', be: 'is', do: 'does', go: 'goes', study: 'studies' };
@@ -86,6 +103,10 @@ function enVerb(base, n3) {
   if (/[^aeiou]y$/.test(base))       return base.slice(0, -1) + 'ies';
   return base + 's';
 }
+
+/* 今天三号 — "Today is the 3rd".  Only as far as the decks count. */
+const EN_ORDINAL = ['', '1st', '2nd', '3rd', '4th', '5th',
+                    '6th', '7th', '8th', '9th', '10th'];
 
 /* 过 in English is the present perfect: "have"/"has" + past participle */
 const EN_PARTICIPLE = {
@@ -105,6 +126,24 @@ const enHave = s => (s.n3 ? 'has' : 'have');
 const enBe = s => (s.n === '1sg' ? 'am' : s.n3 ? 'is' : 'are');
 const enDo = s => (s.n3 ? 'does' : 'do');
 
+/* 在 + V in English is the continuous: "is washing the car".  Only the
+   silent -e drops; nothing in these decks doubles a consonant. */
+const enIng = base =>
+  (/[^e]e$/.test(base) ? base.slice(0, -1) : base) + 'ing';
+
+/* The possessive English wants where Chinese and Portuguese want none:
+   刷牙 is "escovo os dentes" but "I brush my teeth". */
+const EN_POSS = { '1sg': 'my', '1pl': 'our', '3pl': 'their' };
+const enPossOf = s =>
+  EN_POSS[s.n] || (s.en === 'you' ? 'your' : s.f ? 'her' : 'his');
+
+/* 自己 — "eu mesmo" · "myself".  Portuguese agrees with the subject in
+   gender and number; English picks one of six words. */
+const ptSelf  = s => `mesm${s.f ? 'a' : 'o'}${s.n.endsWith('pl') ? 's' : ''}`;
+const EN_SELF = { '1sg': 'myself', '1pl': 'ourselves', '3pl': 'themselves' };
+const enSelf  = s =>
+  EN_SELF[s.n] || (s.en === 'you' ? 'yourself' : s.f ? 'herself' : 'himself');
+
 /* ── Article helpers ───────────────────────────────────────── */
 const cap   = s => s.charAt(0).toUpperCase() + s.slice(1);
 const ptThe = w => (w.g === 'f' ? 'a '   : 'o '  ) + w.pt;   // o / a
@@ -112,6 +151,13 @@ const ptTo  = w => (w.g === 'f' ? 'à '   : 'ao ' ) + w.pt;   // a + o/a
 const ptIn  = w => (w.g === 'f' ? 'na '  : 'no ' ) + w.pt;   // em + o/a
 const ptInA = w => (w.g === 'f' ? 'numa ': 'num ') + w.pt;   // em + um/uma
 const ptNear = w => (w.g === 'f' ? 'perto da ' : 'perto do ') + w.pt;
+
+/* 方位词: the exam 3 locators.  Chinese puts them *after* the landmark
+   (门旁边) and both translations put them before it, which is the whole
+   point of the pattern — so the word order swap is in the template and
+   only the contraction is here: "ao lado" + 门 → "ao lado da porta". */
+const ptLoc = (l, w) => `${l.ptPre} d${w.g === 'f' ? 'a' : 'o'} ${w.pt}`;
+const enLoc = (l, w) => `${l.en} the ${w.en}`;
 
 /* Mass nouns take no indefinite article: "compro roupa", not
    "compro uma roupa"; "buy fruit", not "buy a fruit". */
@@ -183,6 +229,35 @@ const enObj = (v, o) =>
    "trabalhar" but "ir ao trabalho". */
 const ptTail = v => (v.ptTail ? ' ' + v.ptTail : '');
 const enTail = v => (v.enTail ? ' ' + v.enTail : '');
+
+/* ── Whole predicates ─────────────────────────────────────────
+   Exam 3 is a chapter of verb phrases — 起床 刷牙 洗衣服 打扫房子 — and
+   each one drags something along into the translation that a bare
+   infinitive plus a fixed tail cannot carry: a reflexive pronoun in
+   Portuguese (起床 → "me levanto") or a possessive in English (刷牙 →
+   "brush my teeth").  Both depend on *who* is doing it, so the subject
+   has to be in hand, which is why these take `s` where ptTail does not.
+
+   Every exam 1–2 verb has neither flag, so these give back exactly what
+   ptVerb + ptTail always gave. */
+const infPt = (v, s) => (v.ptRefl ? ptReflex(s.n) + ' ' : '') + v.pt + ptTail(v);
+
+const actPt = (v, s, { past = false } = {}) =>
+    (v.ptRefl ? ptReflex(s.n) + ' ' : '')
+  + (past ? ptPast(v.pt, s.n) : ptVerb(v.pt, s.n)) + ptTail(v);
+
+/* The gerúndio of the same phrase: "está escovando os dentes" */
+const progPt = (v, s) =>
+  `${ptVerb('estar', s.n)} ${v.ptRefl ? ptReflex(s.n) + ' ' : ''}`
+  + ptGerund(v.pt) + ptTail(v);
+
+const enTailOf = (v, s) =>
+  v.enTail ? ' ' + (v.enPoss ? enPossOf(s) + ' ' : '') + v.enTail : '';
+
+const actEn = (v, s, { fut = false } = {}) =>
+  (fut ? 'will ' + v.en : enVerb(v.en, s.n3)) + enTailOf(v, s);
+
+const progEn = (v, s) => `${enBe(s)} ${enIng(v.en)}${enTailOf(v, s)}`;
 
 
 /* ============================================================
@@ -282,7 +357,7 @@ const LISTEN_WORDS = {
   '洗衣机': { r: 'thing count buyable usable', mw: '台', g: 'f', pt: 'máquina de lavar', ptp: 'máquinas de lavar', en: 'washing machine', enp: 'washing machines' },
   '照相机': { r: 'thing count buyable usable', mw: '台', g: 'f', pt: 'câmera',     ptp: 'câmeras',     en: 'camera',     enp: 'cameras' },
   '车子':   { r: 'thing count buyable',        mw: '辆', g: 'm', pt: 'carro',      ptp: 'carros',      en: 'car',        enp: 'cars' },
-  '床':     { r: 'thing count buyable',        mw: '张', g: 'f', pt: 'cama',       ptp: 'camas',       en: 'bed',        enp: 'beds' },
+  '床':     { r: 'thing count buyable fixture', mw: '张', g: 'f', pt: 'cama',      ptp: 'camas',       en: 'bed',        enp: 'beds' },
   '小狗':   { r: 'thing count buyable likeable', mw: '只', g: 'm', animal: true, pt: 'cachorrinho', ptp: 'cachorrinhos', en: 'puppy', enp: 'puppies' },
   '狗':     { r: 'thing count buyable likeable', mw: '只', g: 'm', animal: true, pt: 'cachorro', ptp: 'cachorros', en: 'dog', enp: 'dogs' },
   '猫':     { r: 'thing count buyable likeable', mw: '只', g: 'm', animal: true, pt: 'gato',     ptp: 'gatos',     en: 'cat', enp: 'cats' },
@@ -290,11 +365,13 @@ const LISTEN_WORDS = {
      enPl: the English gloss is grammatically plural. */
   '衣服':   { r: 'thing buyable', mw: '件', g: 'f', pt: 'roupa', en: 'clothes',  ptMass: true, enPl: true },
   '裤子':   { r: 'thing buyable', mw: '件', g: 'f', pt: 'calça', en: 'trousers', enPl: true },
-  /* Not `buyable`: 买东西 means "go shopping", not "buy a thing" */
-  '东西':   { r: 'thing', mw: '个', g: 'f', pt: 'coisa', en: 'thing' },
+  /* Not `buyable`: 买东西 means "go shopping", not "buy a thing".
+     noColor: "minha coisa é azul" is not a sentence. */
+  '东西':   { r: 'thing', mw: '个', g: 'f', noColor: true, pt: 'coisa', en: 'thing' },
   /* Mass / abstract nouns: never counted, never demonstrated with 这.
-     足球 is the sport, not the ball, so it can't be bought. */
-  '足球':   { r: 'watchable likeable', g: 'm', pt: 'futebol', en: 'football' },
+     足球 is the sport, not the ball, so it can't be bought — and it is the
+     one ball on the exam 3 sheet you kick rather than hit. */
+  '足球':   { r: 'watchable likeable ball', foot: true, g: 'm', pt: 'futebol', en: 'football' },
   '水果':   { r: 'buyable likeable food', g: 'f', pt: 'fruta', ptp: 'frutas', en: 'fruit', enp: 'fruit',
               ptMass: true, enMass: true },
   /* Not `food`: water is 好喝, never 好吃 */
@@ -317,8 +394,10 @@ const LISTEN_WORDS = {
   '小学':     { r: 'place work', mw: '间', g: 'f', pt: 'escola primária',   en: 'primary school' },
   '中学':     { r: 'place work', mw: '间', g: 'f', pt: 'escola secundária', en: 'secondary school' },
   '百货公司': { r: 'place work', mw: '间', g: 'f', pt: 'loja de departamentos', en: 'department store' },
-  '公园':     { r: 'place', g: 'm', pt: 'parque',           en: 'park' },
-  '球场':     { r: 'place', g: 'f', pt: 'quadra',           en: 'sports court' },
+  /* sportplace: somewhere a ball game actually happens, so exam 3 never
+     asks anyone to 在银行踢足球 */
+  '公园':     { r: 'place sportplace', g: 'm', pt: 'parque',   en: 'park' },
+  '球场':     { r: 'place sportplace', g: 'f', pt: 'quadra',   en: 'sports court' },
   '市中心':   { r: 'place work', g: 'm', pt: 'centro da cidade', en: 'city centre' },
   /* No measure word: 一间市政府 is not something anyone says, and without
      one it can still be the landmark of 市政府附近的一间办公室. */
@@ -396,18 +475,21 @@ const LISTEN_WORDS = {
   /* ── Intransitive verbs ───────────────────────────────────────
      vi2   = also makes sense after a place ("他在公司工作")
      skill = something 会 can mean "knows how to" */
-  '睡觉': { r: 'vi vi2', pt: 'dormir',     en: 'sleep' },
+  /* routine · joint · prog: the exam 3 buckets.  routine = something you
+     do at an hour of the day, joint = something you can do 跟…一起 or
+     自己, prog = something 在 can catch you in the middle of. */
+  '睡觉': { r: 'vi vi2 routine prog still', pt: 'dormir',  en: 'sleep' },
   '开车': { r: 'vi skill', pt: 'dirigir',  en: 'drive' },
-  '做饭': { r: 'vi skill', pt: 'cozinhar', en: 'cook' },
-  '吃饭': { r: 'vi vi2', pt: 'comer',      en: 'eat' },
+  '做饭': { r: 'vi skill joint prog', pt: 'cozinhar', en: 'cook' },
+  '吃饭': { r: 'vi vi2 routine joint prog still', pt: 'comer', en: 'eat' },
   '工作': { r: 'vi vi2', pt: 'trabalhar',  en: 'work' },
   '玩':   { r: 'vi vi2', pt: 'brincar',    en: 'play' },
   '学习': { r: 'vi vi2 v va', obj: 'language', pt: 'estudar', en: 'study', ptArt: '', enArt: '' },
   /* 学 only ever takes an object — 他在学校学 is not a sentence, so unlike
      学习 it stays out of the intransitive roles. */
   '学':   { r: 'v va', obj: 'language', pt: 'estudar', en: 'study', ptArt: '', enArt: '' },
-  '上班': { r: 'vi', pt: 'ir',  ptTail: 'ao trabalho', en: 'go',   enTail: 'to work' },
-  '上课': { r: 'vi vi2', pt: 'ter', ptTail: 'aula',    en: 'have', enTail: 'class' },
+  '上班': { r: 'vi routine', pt: 'ir', ptTail: 'ao trabalho', en: 'go', enTail: 'to work' },
+  '上课': { r: 'vi vi2 routine', pt: 'ter', ptTail: 'aula',   en: 'have', enTail: 'class' },
 
   /* ── Modal verbs ──────────────────────────────────────────────
      enMod: a true English modal — no -s, and no "to" before the verb.
@@ -467,11 +549,198 @@ const LISTEN_WORDS = {
   '当': { r: '' }, '那': { r: '' }, '谁': { r: '' }, '附近': { r: '' },
   '过': { r: '' }, '但是': { r: '' }, '很多': { r: '' }, '非常': { r: '' },
   '还是': { r: '' },
+  /* Only 中间 uses it — 时钟在窗户和门中间 — but it has been an exam 1
+     flashcard all along, so it costs nothing to list. */
+  '和': { r: '' },
 
   /* The [NCAS] order needs 的 as a word of its own.  It is an exam 1
      flashcard, so exam 2 reaches it through exam 1 like any other; the
      fallback pinyin is what kept it working before it was carded. */
   '的': { r: '', py: 'de' },
+
+
+  /* ══ Exam 3 ═════════════════════════════════════════════════════
+     Grouped by the three chapters of the revision sheet rather than
+     folded into the lists above, because that is how it is taught:
+     chapter 1 is the clock, the day and the things in a room; chapter 2
+     is the daily routine and who you do it with; chapter 3 is where
+     everything is in relation to everything else.
+
+     A word on the sheet with no entry here — 北 南 东 西 日 年 在做 —
+     is simply never spoken.  It still carries its flashcard and can
+     still turn up as a decoy tile if it has a role; nothing breaks.
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* ── Chapter 1 · the clock ──────────────────────────────────────
+     Read by pickClock, which is what decides 七点 · 七点半 · 七点五分. */
+  '点': { r: '' }, '分': { r: '' }, '半': { r: '' },
+
+  /* ── Chapter 1 · the day ────────────────────────────────────────
+     `day` words answer "when", so they carry the whole adverbial —
+     Portuguese needs no/na and English needs on/at, and neither is
+     predictable from the noun ("no domingo" but "at the weekend").
+     星期 is the bare one: pickDay puts a number after it. */
+  '星期':   { r: '' },
+  '星期天': { r: 'day', ptWhen: 'no domingo',         enWhen: 'on Sunday' },
+  '周末':   { r: 'day', ptWhen: 'no fim de semana',   enWhen: 'at the weekend' },
+  '平常日': { r: 'day', ptWhen: 'nos dias de semana', enWhen: 'on weekdays' },
+  '工作日': { r: 'day', ptWhen: 'nos dias úteis',     enWhen: 'on working days' },
+  /* 号 is the day of the month; 今天几号？and 今天三号 are the two things
+     the sheet does with it. */
+  '号': { r: '' },
+
+  /* ── Chapter 1 · places ─────────────────────────────────────────
+     `work` is "somewhere a person could be employed", which is what the
+     job templates check — hence a 教堂 and a 图书馆 but not a 广场. */
+  '健身房':     { r: 'place work', mw: '间', g: 'f', pt: 'academia',    en: 'gym' },
+  '酒店':       { r: 'place work', mw: '间', g: 'm', pt: 'hotel',       en: 'hotel' },
+  '酒吧':       { r: 'place work', mw: '间', g: 'm', pt: 'bar',         en: 'bar' },
+  '教堂':       { r: 'place work', mw: '间', g: 'f', pt: 'igreja',      en: 'church' },
+  '广场':       { r: 'place', mw: '个', g: 'f', pt: 'praça',            en: 'square' },
+  '公交车站':   { r: 'place', mw: '个', g: 'm', pt: 'ponto de ônibus',  en: 'bus stop' },
+  '机场':       { r: 'place work', mw: '个', g: 'm', pt: 'aeroporto',   en: 'airport' },
+  /* ── Chapter 3 · places, the same role ───────────────────────── */
+  '工业区':     { r: 'place', mw: '个', g: 'f', pt: 'zona industrial',  en: 'industrial district' },
+  '教室':       { r: 'place', mw: '间', g: 'f', pt: 'sala de aula',     en: 'classroom' },
+  '操场':       { r: 'place sportplace', mw: '个', g: 'm', pt: 'campo esportivo', en: 'sports field' },
+  '实验室':     { r: 'place work', mw: '间', g: 'm', pt: 'laboratório', en: 'laboratory' },
+  '图书馆':     { r: 'place work', mw: '间', g: 'f', pt: 'biblioteca',  en: 'library' },
+  '体育馆':     { r: 'place work sportplace', mw: '间', g: 'm', pt: 'ginásio esportivo', en: 'gymnasium' },
+  '游泳池':     { r: 'place', mw: '个', g: 'f', pt: 'piscina',          en: 'swimming pool' },
+  '宿舍':       { r: 'place', mw: '间', g: 'm', pt: 'dormitório',       en: 'dormitory' },
+
+  /* ── Chapter 1 · what is in a room ──────────────────────────────
+     `fixture` is a thing that sits somewhere, which is what the locator
+     templates point at.  The four you own are `thing` as well, so the
+     exam 1–2 patterns reach them (这个镜子很新, 我的枕头很新); the three
+     that are part of the room are not, because 我有门 is not a sentence
+     anyone has a use for. */
+  '衣柜':   { r: 'thing count buyable fixture', mw: '个', g: 'm', pt: 'guarda-roupa', ptp: 'guarda-roupas', en: 'wardrobe', enp: 'wardrobes' },
+  '时钟':   { r: 'thing count buyable fixture', mw: '个', g: 'm', pt: 'relógio',   ptp: 'relógios',   en: 'clock',  enp: 'clocks' },
+  '镜子':   { r: 'thing count buyable fixture', mw: '个', g: 'm', pt: 'espelho',   ptp: 'espelhos',   en: 'mirror', enp: 'mirrors' },
+  '枕头':   { r: 'thing count buyable fixture', mw: '个', g: 'm', pt: 'travesseiro', ptp: 'travesseiros', en: 'pillow', enp: 'pillows' },
+  '开关':   { r: 'fixture', mw: '个', g: 'm', pt: 'interruptor', en: 'switch' },
+  '窗户':   { r: 'fixture', mw: '个', g: 'f', pt: 'janela',      en: 'window' },
+  '门':     { r: 'fixture', mw: '个', g: 'f', pt: 'porta',       en: 'door' },
+
+  /* ── Chapter 1 · ball sports ────────────────────────────────────
+     Which verb a ball takes is the point of the lesson: 打 for the ones
+     you hit, 踢 for the one you kick.  Portuguese and English use the
+     same verb either way ("jogar" · "play"), so the distinction only
+     shows up in the Chinese — which is exactly what gets drilled. */
+  '棒球':     { r: 'ball', hand: true, pt: 'beisebol',     en: 'baseball' },
+  '篮球':     { r: 'ball', hand: true, pt: 'basquete',     en: 'basketball' },
+  '乒乓球':   { r: 'ball', hand: true, pt: 'pingue-pongue', en: 'table tennis' },
+  '网球':     { r: 'ball', hand: true, pt: 'tênis',        en: 'tennis' },
+  '排球':     { r: 'ball', hand: true, pt: 'vôlei',        en: 'volleyball' },
+  '手球':     { r: 'ball', hand: true, pt: 'handebol',     en: 'handball' },
+  '高尔夫球': { r: 'ball', hand: true, pt: 'golfe',        en: 'golf' },
+  '打': { r: '' }, '踢': { r: '' },
+  '做运动': { r: 'vi routine joint', pt: 'fazer', ptTail: 'exercício', en: 'do', enTail: 'exercise' },
+
+  /* ── Chapter 1 · colours ────────────────────────────────────────
+     Said with 是…的, never with 很, so they are a bucket of their own
+     and not adjectives.  Portuguese agrees in gender where the colour
+     has a gender to agree with: vermelho/vermelha, but azul/azul. */
+  '蓝色':   { r: 'color', pt: 'azul',      ptf: 'azul',      en: 'blue' },
+  '咖啡色': { r: 'color', pt: 'marrom',    ptf: 'marrom',    en: 'brown' },
+  '橙色':   { r: 'color', pt: 'laranja',   ptf: 'laranja',   en: 'orange' },
+  '红色':   { r: 'color', pt: 'vermelho',  ptf: 'vermelha',  en: 'red' },
+  '粉红色': { r: 'color', pt: 'rosa',      ptf: 'rosa',      en: 'pink' },
+  '绿色':   { r: 'color', pt: 'verde',     ptf: 'verde',     en: 'green' },
+  '黑色':   { r: 'color', pt: 'preto',     ptf: 'preta',     en: 'black' },
+  '灰色':   { r: 'color', pt: 'cinza',     ptf: 'cinza',     en: 'grey' },
+  '黄色':   { r: 'color', pt: 'amarelo',   ptf: 'amarela',   en: 'yellow' },
+  '白色':   { r: 'color', pt: 'branco',    ptf: 'branca',    en: 'white' },
+  '银色':   { r: 'color', pt: 'prateado',  ptf: 'prateada',  en: 'silver' },
+  '金色':   { r: 'color', pt: 'dourado',   ptf: 'dourada',   en: 'gold' },
+  '紫色':   { r: 'color', pt: 'roxo',      ptf: 'roxa',      en: 'purple' },
+  '颜色':   { r: '' },
+
+  /* ── Chapter 2 · when ───────────────────────────────────────────
+     每天 and 下午 join the exam 1 time words, so every template that
+     already knew what to do with 早上 handles them unchanged. */
+  '每天': { r: 'time', pt: 'todos os dias', en: 'every day' },
+  '下午': { r: 'time', pt: 'à tarde',       en: 'in the afternoon' },
+
+  /* ── Chapter 2 · the daily routine ──────────────────────────────
+     ptRefl: reflexive in Portuguese where the Chinese is bare.
+     enPoss: 刷牙 is "escovo os dentes" but "brush my teeth", and whose
+     teeth depends on the subject. */
+  '起床':     { r: 'vi routine', pt: 'levantar', ptRefl: true, en: 'get', enTail: 'up' },
+  '刷牙':     { r: 'vi routine prog', pt: 'escovar', ptTail: 'os dentes', en: 'brush', enTail: 'teeth', enPoss: true },
+  '出门':     { r: 'vi routine', pt: 'sair', ptTail: 'de casa', en: 'leave', enTail: 'home' },
+  '回家':     { r: 'vi routine', pt: 'voltar', ptTail: 'para casa', en: 'go', enTail: 'home' },
+  '洗澡':     { r: 'vi routine prog', pt: 'tomar', ptTail: 'banho', en: 'take', enTail: 'a shower' },
+  '上学':     { r: 'vi routine', pt: 'ir', ptTail: 'para a escola', en: 'go', enTail: 'to school' },
+  '下课':     { r: 'vi routine', pt: 'terminar', ptTail: 'a aula', en: 'finish', enTail: 'class' },
+  '吃点心':   { r: 'vi routine joint prog still', pt: 'fazer', ptTail: 'um lanche', en: 'have', enTail: 'a snack' },
+  '洗衣服':   { r: 'vi routine joint prog', pt: 'lavar', ptTail: 'roupa', en: 'do', enTail: 'the laundry' },
+  '买菜':     { r: 'vi routine joint prog', pt: 'comprar', ptTail: 'alimentos', en: 'buy', enTail: 'groceries' },
+  '打扫房子': { r: 'vi routine joint prog', pt: 'limpar', ptTail: 'a casa', en: 'clean', enTail: 'the house' },
+  '看书':     { r: 'vi routine joint prog still', pt: 'ler', ptTail: 'livros', en: 'read', enTail: 'books' },
+  '喂狗':     { r: 'vi routine prog', pt: 'alimentar', ptTail: 'o cachorro', en: 'feed', enTail: 'the dog' },
+  '洗车':     { r: 'vi routine joint prog', pt: 'lavar', ptTail: 'o carro', en: 'wash', enTail: 'the car' },
+  /* 开始 · 跟 · 一起 · 自己 · 着 are spelled out by the templates */
+  '开始': { r: '' }, '跟': { r: '' }, '一起': { r: '' }, '自己': { r: '' }, '着': { r: '' },
+  /* Both take a place and nothing else: 我回办公室 · 他来图书馆 */
+  '回': { r: '' }, '来': { r: '' },
+
+  /* ── Chapter 2 · meals ──────────────────────────────────────────
+     English has one verb for all three ("have breakfast / lunch /
+     dinner") and Portuguese has three different ones, two of which are
+     verbs in their own right — "tomar café da manhã", but "almoçar" and
+     "jantar".  So the Portuguese predicate lives on the meal. */
+  '早饭': { r: 'meal', ptV: 'tomar', ptVTail: 'café da manhã', en: 'breakfast' },
+  '午饭': { r: 'meal', ptV: 'almoçar', en: 'lunch' },
+  '晚饭': { r: 'meal', ptV: 'jantar',  en: 'dinner' },
+  '吃':   { r: '' },
+
+  /* ── Chapter 3 · work ───────────────────────────────────────────
+     贸易/外贸 only ever modify 公司 — 一间外贸公司 — so they are stored as
+     the Portuguese and English tail of that compound. */
+  '老板': { r: 'job', mw: '个', g: 'm', pt: 'chefe', ptf: 'chefe', ptp: 'chefes', en: 'boss', enp: 'bosses' },
+  '贸易': { r: 'biz', pt: 'de comércio',           en: 'trading' },
+  '外贸': { r: 'biz', pt: 'de comércio exterior',  en: 'foreign trade' },
+
+  /* ── Chapter 3 · things ─────────────────────────────────────── */
+  '国旗': { r: 'thing count fixture', mw: '张', g: 'f', pt: 'bandeira nacional', ptp: 'bandeiras nacionais', en: 'national flag', enp: 'national flags' },
+  /* study: something that can be 难 — 这本小说很难 */
+  '小说': { r: 'thing count buyable', mw: '本', g: 'm', study: true, pt: 'romance', ptp: 'romances', en: 'novel', enp: 'novels' },
+
+  /* ── Chapter 3 · sitting and lying ──────────────────────────────
+     Two words each, and they are not interchangeable: 坐下 is the act
+     ("me sento") and 坐…着 is the state it leaves you in ("sentado"),
+     which is why the bare verb is a `posture` and only the 下 form is
+     a verb the modal templates can use. */
+  '坐下': { r: 'vi', pt: 'sentar', ptRefl: true, en: 'sit', enTail: 'down' },
+  '躺下': { r: 'vi', pt: 'deitar', ptRefl: true, en: 'lie', enTail: 'down' },
+  '坐':   { r: 'posture', pt: 'sentado', ptf: 'sentada', en: 'sitting down' },
+  '躺':   { r: 'posture', pt: 'deitado', ptf: 'deitada', en: 'lying down' },
+
+  /* ── Chapter 3 · where ──────────────────────────────────────────
+     ptPre is the locator minus the contraction ptLoc adds: "ao lado" +
+     门 → "ao lado da porta".  中间 is not here — it needs two landmarks
+     and 和 between them, so it has a template to itself.
+     附近 is already carded by exam 2 as a grammar word and stays that
+     way; pickPlacePhrase has used it since.
+
+     Four of them only make sense about some kinds of thing, and saying
+     so here is what keeps 医院在图书馆里面 and 镜子在门对面 from being
+     built: `stack` is one object resting on another, `inner` needs
+     something with an inside, and `far` needs enough distance for one
+     thing to be across from another at all. */
+  '上面': { r: 'loc', stack: true, ptPre: 'em cima',    en: 'on top of' },
+  '下面': { r: 'loc', stack: true, ptPre: 'embaixo',    en: 'under' },
+  '左边': { r: 'loc', ptPre: 'à esquerda',    en: 'to the left of' },
+  '右边': { r: 'loc', ptPre: 'à direita',     en: 'to the right of' },
+  '里面': { r: 'loc', inner: true, ptPre: 'dentro',     en: 'inside' },
+  '前面': { r: 'loc', ptPre: 'na frente',     en: 'in front of' },
+  '对面': { r: 'loc', far: true, ptPre: 'do outro lado', en: 'across from' },
+  '后面': { r: 'loc', ptPre: 'atrás',         en: 'behind' },
+  '外面': { r: 'loc', inner: true, ptPre: 'fora',       en: 'outside' },
+  '旁边': { r: 'loc', ptPre: 'ao lado',       en: 'next to' },
+  '中间': { r: '' },
 };
 
 
@@ -592,6 +861,82 @@ function pickPlacePhrase(p, role = 'place') {
 
   const rich = shapes.slice(1);
   return pickRandom(rich.length ? rich : shapes)();
+}
+
+/* 七点 · 七点半 · 七点五分 — the clock, in the three shapes the sheet
+   teaches.  Portuguese says "à uma" and "às duas": the hour is feminine,
+   and only one o'clock is singular.  The numbers come from exam 1, which
+   is also where 两 comes from — 两点 is how 2 o'clock is said, but 两分 is
+   not how five-past is, so the minute drops it along with 一. */
+const ptAt = n => (n.v === 1 ? 'à uma' : `às ${n.ptf || n.pt}`);
+
+function pickClock(p) {
+  const h = p.pick('num');
+  if (!h || !p.word('点')) return null;
+
+  const shapes = [() => ({ z: [h.z, '点'], pt: ptAt(h), en: `at ${h.en} o'clock` })];
+
+  if (p.word('半')) shapes.push(() => ({
+    z: [h.z, '点', '半'], pt: `${ptAt(h)} e meia`, en: `at half past ${h.en}`,
+  }));
+
+  const m = p.pick('num');
+  if (p.word('分') && m && m.v >= 3) shapes.push(() => ({
+    z: [h.z, '点', m.z, '分'], pt: `${ptAt(h)} e ${m.pt}`,
+    en: `at ${m.en} past ${h.en}`,
+  }));
+
+  return pickRandom(shapes)();
+}
+
+/* 星期天 · 周末 · 星期三 — "when", as a finished adverbial.
+   星期 + number is the pattern worth drilling and the reason the named
+   days are not simply a list: 星期一 … 星期六 are counted, Sunday is not.
+   Tuesday never comes up, because it is 星期二 and the decks card 两 for
+   two rather than 二 — see the numbers above. */
+const WEEKDAYS = [
+  null,
+  { pt: 'segunda-feira', g: 'f', en: 'Monday' },
+  { pt: 'terça-feira',   g: 'f', en: 'Tuesday' },
+  { pt: 'quarta-feira',  g: 'f', en: 'Wednesday' },
+  { pt: 'quinta-feira',  g: 'f', en: 'Thursday' },
+  { pt: 'sexta-feira',   g: 'f', en: 'Friday' },
+  { pt: 'sábado',        g: 'm', en: 'Saturday' },
+];
+
+function pickDay(p) {
+  const named = p.pick('day');
+  const plain = named && { z: [named.z], pt: named.ptWhen, en: named.enWhen };
+
+  const xq = p.word('星期'), n = p.pick('num');
+  const day = xq && n && n.z !== '两' ? WEEKDAYS[n.v] : null;
+  const numbered = day && {
+    z: [xq.z, n.z],
+    pt: `n${day.g === 'f' ? 'a' : 'o'} ${day.pt}`,
+    en: `on ${day.en}`,
+  };
+
+  if (plain && numbered) return listenRandom() < 0.5 ? plain : numbered;
+  return plain || numbered || null;
+}
+
+/* Something that sits in a room and can be pointed at: the countable
+   things of exams 1–2 together with exam 3's fixtures.  Both are drawn
+   from so a colour or a locator can land on a 手机 as readily as on a
+   窗户; a measure word is required because every template that uses
+   this one counts or demonstrates it. */
+function pickObject(p) {
+  const found = [p.pick('thing'), p.pick('fixture')]
+    .filter(o => o && o.mw && !o.noColor);
+  return found.length ? pickRandom(found) : null;
+}
+
+/* 打篮球 · 踢足球 — the ball picks the verb */
+function pickBall(p) {
+  const b = p.pick('ball');
+  if (!b) return null;
+  const verb = b.foot ? '踢' : '打';
+  return p.word(verb) ? { b, verb } : null;
 }
 
 
@@ -1300,6 +1645,361 @@ const LISTEN_TEMPLATES = [
         en: `What is ${ps.en} ${pe.en}'s name?`,
       };
     } },
+
+
+  /* ══ Exam 3 ═════════════════════════════════════════════════════
+     Nothing below can be built by exam 1 or exam 2 on its own: each one
+     needs a word only the exam 3 sheet carries, so `needs` keeps them
+     out of the earlier scopes without any deck bookkeeping here.
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* ── 时间 · at what hour ──────────────────────────────────────── */
+
+  /* 我七点起床 — the clock goes before the verb in Chinese and after the
+     whole predicate in both translations, which is the swap being drilled */
+  { id: 'clock-routine', needs: ['点'], make(p) {
+      const s = p.pick('pron'), t = pickClock(p), v = p.pick('routine');
+      if (!s || !t || !v) return null;
+      return {
+        zh: [s.z, ...t.z, v.z],
+        pt: `${cap(s.pt)} ${actPt(v, s)} ${t.pt}`,
+        en: `${cap(s.en)} ${actEn(v, s)} ${t.en}`,
+      };
+    } },
+
+  /* 星期三我八点半起床 · 周末我十点起床 */
+  { id: 'day-clock-routine', needs: ['点'], make(p) {
+      const d = pickDay(p), s = p.pick('pron'),
+            t = pickClock(p), v = p.pick('routine');
+      if (!d || !s || !t || !v) return null;
+      return {
+        zh: [...d.z, s.z, ...t.z, v.z],
+        pt: `${cap(d.pt)} ${s.pt} ${actPt(v, s)} ${t.pt}`,
+        en: `${cap(d.en)} ${s.en} ${actEn(v, s)} ${t.en}`,
+      };
+    } },
+
+  /* 我八点开始上班 */
+  { id: 'start-clock', needs: ['点', '开始'], make(p) {
+      const s = p.pick('pron'), t = pickClock(p), v = p.pick('routine');
+      if (!s || !t || !v) return null;
+      return {
+        zh: [s.z, ...t.z, '开始', v.z],
+        pt: `${cap(s.pt)} ${ptVerb('começar', s.n)} a ${infPt(v, s)} ${t.pt}`,
+        en: `${cap(s.en)} ${enVerb('start', s.n3)} to ${v.en}${enTailOf(v, s)} ${t.en}`,
+      };
+    } },
+
+  /* 周末我洗车 — the day on its own, no hour */
+  { id: 'day-routine', needs: [], make(p) {
+      const d = pickDay(p), s = p.pick('pron'), v = p.pick('routine');
+      if (!d || !s || !v) return null;
+      return {
+        zh: [...d.z, s.z, v.z],
+        pt: `${cap(d.pt)} ${s.pt} ${actPt(v, s)}`,
+        en: `${cap(d.en)} ${s.en} ${actEn(v, s)}`,
+      };
+    } },
+
+  /* ── 吃饭 · the three meals ───────────────────────────────────── */
+
+  /* 我吃早饭 — one English verb, three Portuguese ones */
+  { id: 'meal', needs: ['吃'], make(p) {
+      const s = p.pick('pron'), m = p.pick('meal');
+      if (!s || !m) return null;
+      return {
+        zh: [s.z, '吃', m.z],
+        pt: `${cap(s.pt)} ${ptVerb(m.ptV, s.n)}${m.ptVTail ? ' ' + m.ptVTail : ''}`,
+        en: `${cap(s.en)} ${enVerb('have', s.n3)} ${m.en}`,
+      };
+    } },
+
+  /* 每天我七点吃早饭 */
+  { id: 'meal-clock', needs: ['吃', '点'], make(p) {
+      const s = p.pick('pron'), t = pickClock(p), m = p.pick('meal');
+      if (!s || !t || !m) return null;
+      return {
+        zh: [s.z, ...t.z, '吃', m.z],
+        pt: `${cap(s.pt)} ${ptVerb(m.ptV, s.n)}${m.ptVTail ? ' ' + m.ptVTail : ''} ${t.pt}`,
+        en: `${cap(s.en)} ${enVerb('have', s.n3)} ${m.en} ${t.en}`,
+      };
+    } },
+
+  /* ── 球类 · 打 or 踢 ──────────────────────────────────────────── */
+
+  /* 我打篮球 · 我踢足球 */
+  { id: 'play-ball', needs: ['打', '踢'], make(p) {
+      const s = p.pick('pron'), ball = pickBall(p);
+      if (!s || !ball) return null;
+      return {
+        zh: [s.z, ball.verb, ball.b.z],
+        pt: `${cap(s.pt)} ${ptVerb('jogar', s.n)} ${ball.b.pt}`,
+        en: `${cap(s.en)} ${enVerb('play', s.n3)} ${ball.b.en}`,
+      };
+    } },
+
+  /* 周末我打网球 */
+  { id: 'day-ball', needs: ['打', '踢'], make(p) {
+      const d = pickDay(p), s = p.pick('pron'), ball = pickBall(p);
+      if (!d || !s || !ball) return null;
+      return {
+        zh: [...d.z, s.z, ball.verb, ball.b.z],
+        pt: `${cap(d.pt)} ${s.pt} ${ptVerb('jogar', s.n)} ${ball.b.pt}`,
+        en: `${cap(d.en)} ${s.en} ${enVerb('play', s.n3)} ${ball.b.en}`,
+      };
+    } },
+
+  /* 我喜欢打乒乓球 */
+  { id: 'like-ball', needs: ['喜欢', '打', '踢'], make(p) {
+      const s = p.pick('pron'), ball = pickBall(p);
+      if (!s || !ball) return null;
+      return {
+        zh: [s.z, '喜欢', ball.verb, ball.b.z],
+        pt: `${cap(s.pt)} ${ptVerb('gostar', s.n)} de jogar ${ball.b.pt}`,
+        en: `${cap(s.en)} ${enVerb('like', s.n3)} playing ${ball.b.en}`,
+      };
+    } },
+
+  /* 他在操场踢足球 — only somewhere the game could be played */
+  { id: 'place-ball', needs: ['在', '打', '踢'], make(p) {
+      const s = p.pick('pron'), pl = p.pick('sportplace'), ball = pickBall(p);
+      if (!s || !pl || !ball) return null;
+      return {
+        zh: [s.z, '在', pl.z, ball.verb, ball.b.z],
+        pt: `${cap(s.pt)} ${ptVerb('jogar', s.n)} ${ball.b.pt} ${ptIn(pl)}`,
+        en: `${cap(s.en)} ${enVerb('play', s.n3)} ${ball.b.en} at the ${pl.en}`,
+      };
+    } },
+
+  /* ── 跟…一起 · 自己 · 着 · 在 ────────────────────────────────── */
+
+  /* 我跟我的朋友一起打扫房子 */
+  { id: 'joint-act', needs: ['跟', '一起'], make(p) {
+      const s = p.pick('pron'), ps = p.pick('poss'),
+            pe = p.pick('person'), v = p.pick('joint');
+      if (!s || !ps || !pe || !v) return null;
+      return {
+        zh: [s.z, '跟', ps.z, pe.z, '一起', v.z],
+        pt: `${cap(s.pt)} ${actPt(v, s)} junto com ${ptPoss(ps, pe)}`,
+        en: `${cap(s.en)} ${actEn(v, s)} together with ${ps.en} ${pe.en}`,
+      };
+    } },
+
+  /* 我跟我的朋友一起打篮球 */
+  { id: 'joint-ball', needs: ['跟', '一起', '打', '踢'], make(p) {
+      const s = p.pick('pron'), ps = p.pick('poss'),
+            pe = p.pick('person'), ball = pickBall(p);
+      if (!s || !ps || !pe || !ball) return null;
+      return {
+        zh: [s.z, '跟', ps.z, pe.z, '一起', ball.verb, ball.b.z],
+        pt: `${cap(s.pt)} ${ptVerb('jogar', s.n)} ${ball.b.pt} junto com ${ptPoss(ps, pe)}`,
+        en: `${cap(s.en)} ${enVerb('play', s.n3)} ${ball.b.en} together with ${ps.en} ${pe.en}`,
+      };
+    } },
+
+  /* 我自己洗车 — "eu mesmo" agrees with the subject, "myself" picks a word */
+  { id: 'self-act', needs: ['自己'], make(p) {
+      const s = p.pick('pron'), v = p.pick('joint');
+      if (!s || !v) return null;
+      return {
+        zh: [s.z, '自己', v.z],
+        pt: `${cap(s.pt)} ${ptSelf(s)} ${actPt(v, s)}`,
+        /* "by myself", not "myself": after an intransitive verb the bare
+           form reads as the object — "they eat themselves". */
+        en: `${cap(s.en)} ${actEn(v, s)} by ${enSelf(s)}`,
+      };
+    } },
+
+  /* 我的妈妈在洗衣服 — 在 + V is the gerúndio in Portuguese and the
+     continuous in English, where the Chinese adds one word */
+  { id: 'progressive', needs: ['在'], make(p) {
+      const s = pickSubject(p), v = p.pick('prog');
+      if (!s || !v) return null;
+      return {
+        zh: [...s.z, '在', v.z],
+        pt: `${cap(s.pt)} ${progPt(v, s)}`,
+        en: `${cap(s.en)} ${progEn(v, s)}`,
+      };
+    } },
+
+  /* 我躺着看书 — 着 turns the posture into the state you do it in:
+     "leio livros deitado" · "read books lying down" */
+  { id: 'posture-zhe', needs: ['着'], make(p) {
+      const s = p.pick('pron'), po = p.pick('posture'), v = p.pick('still');
+      if (!s || !po || !v) return null;
+      const form = s.f ? po.ptf : po.pt;
+      return {
+        zh: [s.z, po.z, '着', v.z],
+        pt: `${cap(s.pt)} ${actPt(v, s)} ${s.n.endsWith('pl') ? ptPlural(form) : form}`,
+        en: `${cap(s.en)} ${actEn(v, s)} ${po.en}`,
+      };
+    } },
+
+  /* ── 颜色 · said with 是…的, never with 很 ────────────────────── */
+
+  /* 我的衣柜是蓝色的 */
+  { id: 'color-poss', needs: ['是', '的'], make(p) {
+      const ps = p.pick('poss'), o = pickObject(p), c = p.pick('color');
+      if (!ps || !o || !c) return null;
+      return {
+        zh: [ps.z, o.z, '是', c.z, '的'],
+        pt: `${cap(ptPoss(ps, o))} é ${o.g === 'f' ? c.ptf : c.pt}`,
+        en: `${cap(ps.en)} ${o.en} ${enIs(o)} ${c.en}`,
+      };
+    } },
+
+  /* 这个枕头是红色的 */
+  { id: 'color-this', needs: ['这', '是', '的'], make(p) {
+      const o = pickObject(p), c = p.pick('color');
+      if (!o || !c) return null;
+      const mw = p.word(o.mw);
+      if (!mw) return null;
+      return {
+        zh: ['这', mw.z, o.z, '是', c.z, '的'],
+        pt: `${o.g === 'f' ? 'Esta' : 'Este'} ${o.pt} é ${o.g === 'f' ? c.ptf : c.pt}`,
+        en: `${cap(enThis(o))} ${o.en} ${enIs(o)} ${c.en}`,
+      };
+    } },
+
+  /* 你的车子是什么颜色的？ */
+  { id: 'color-q', needs: ['是', '什么', '颜色', '的'], make(p) {
+      const ps = p.pick('poss2'), o = pickObject(p);
+      if (!ps || !o) return null;
+      return {
+        q: true,
+        zh: [ps.z, o.z, '是', '什么', '颜色', '的'],
+        pt: `De que cor é ${ptPoss(ps, o)}?`,
+        en: `What colour ${enIs(o)} ${ps.en} ${o.en}?`,
+      };
+    } },
+
+  /* ── 方位词 · where things are ────────────────────────────────── */
+
+  /* 镜子在门旁边 — Chinese puts the locator last, both translations
+     put it first, and nothing else about the sentence moves */
+  { id: 'loc-thing', needs: ['在'], make(p) {
+      const a = pickObject(p), b = pickObject(p), l = p.pick('loc');
+      if (!a || !b || !l || a.z === b.z || l.far) return null;
+      return {
+        zh: [a.z, '在', b.z, l.z],
+        pt: `${cap(ptThe(a))} está ${ptLoc(l, b)}`,
+        en: `The ${a.en} ${enIs(a)} ${enLoc(l, b)}`,
+      };
+    } },
+
+  /* 图书馆在体育馆后面 */
+  { id: 'loc-place', needs: ['在'], make(p) {
+      const a = p.pick('place'), b = p.pick('place'), l = p.pick('loc');
+      if (!a || !b || !l || a.z === b.z) return null;
+      /* 医院在图书馆里面 — a building is not inside or on top of another */
+      if (l.stack || l.inner) return null;
+      return {
+        zh: [a.z, '在', b.z, l.z],
+        pt: `${cap(ptThe(a))} fica ${ptLoc(l, b)}`,
+        en: `The ${a.en} is ${enLoc(l, b)}`,
+      };
+    } },
+
+  /* 我的妈妈在教室里面 */
+  { id: 'loc-person', needs: ['在'], make(p) {
+      const ps = p.pick('poss'), pe = p.pick('person'),
+            pl = p.pick('place'), l = p.pick('loc');
+      if (!ps || !pe || !pl || !l || l.stack) return null;   // not on top of a school
+      return {
+        zh: [ps.z, pe.z, '在', pl.z, l.z],
+        pt: `${cap(ptPoss(ps, pe))} ${ptVerb('estar', pe.plural ? '3pl' : '3sg')} `
+          + `${ptLoc(l, pl)}`,
+        en: `${cap(ps.en)} ${pe.en} ${pe.plural ? 'are' : 'is'} ${enLoc(l, pl)}`,
+      };
+    } },
+
+  /* 时钟在窗户和门中间 — the one locator that needs two landmarks */
+  { id: 'loc-middle', needs: ['在', '和', '中间'], make(p) {
+      const o = pickObject(p), a = pickObject(p), b = pickObject(p);
+      if (!o || !a || !b) return null;
+      if (o.z === a.z || o.z === b.z || a.z === b.z) return null;
+      return {
+        zh: [o.z, '在', a.z, '和', b.z, '中间'],
+        pt: `${cap(ptThe(o))} está entre ${ptThe(a)} e ${ptThe(b)}`,
+        en: `The ${o.en} ${enIs(o)} between the ${a.en} and the ${b.en}`,
+      };
+    } },
+
+  /* 我的镜子在哪里？ — the exam 2 question, asked of a thing */
+  { id: 'where-thing', needs: ['在哪里'], make(p) {
+      const ps = p.pick('poss'), o = p.pick('thing');
+      /* `thing` rather than pickObject: 我的门在哪里 asks after a door you
+         are standing in front of. */
+      if (!ps || !o || o.noColor) return null;
+      return {
+        q: true,
+        zh: [ps.z, o.z, '在哪里'],
+        pt: `Onde está ${ptPoss(ps, o)}?`,
+        en: `Where ${enIs(o)} ${ps.en} ${o.en}?`,
+      };
+    } },
+
+  /* ── 回 · 来 ─────────────────────────────────────────────────── */
+
+  /* 我回办公室 */
+  { id: 'back-to-place', needs: ['回'], make(p) {
+      const s = p.pick('pron'), pl = p.pick('place');
+      if (!s || !pl) return null;
+      return {
+        zh: [s.z, '回', pl.z],
+        pt: `${cap(s.pt)} ${ptVerb('voltar', s.n)} ${ptTo(pl)}`,
+        en: `${cap(s.en)} ${enVerb('go', s.n3)} back to the ${pl.en}`,
+      };
+    } },
+
+  /* 他来图书馆 */
+  { id: 'come-to-place', needs: ['来'], make(p) {
+      const s = p.pick('pron'), pl = p.pick('place');
+      if (!s || !pl) return null;
+      return {
+        zh: [s.z, '来', pl.z],
+        pt: `${cap(s.pt)} ${ptVerb('vir', s.n)} ${ptTo(pl)}`,
+        en: `${cap(s.en)} ${enVerb('come', s.n3)} to the ${pl.en}`,
+      };
+    } },
+
+  /* ── 号 · the day of the month ───────────────────────────────── */
+
+  /* 今天几号？ */
+  { id: 'date-q', needs: ['今天', '几', '号'], make(p) {
+      const t = p.word('今天');
+      if (!t) return null;
+      return {
+        q: true,
+        zh: [t.z, '几', '号'],
+        pt: 'Que dia é hoje?',
+        en: 'What is the date today?',
+      };
+    } },
+
+  /* 今天三号 — 两号 is never said, so 两 sits this one out */
+  { id: 'date', needs: ['今天', '号'], make(p) {
+      const t = p.word('今天'), n = p.pick('num');
+      if (!t || !n || n.z === '两') return null;
+      return {
+        zh: [t.z, n.z, '号'],
+        pt: `Hoje é dia ${n.pt}`,
+        en: `Today is the ${EN_ORDINAL[n.v]}`,
+      };
+    } },
+
+  /* ── 贸易 · 外贸 ─────────────────────────────────────────────── */
+
+  /* 我的爸爸在一间外贸公司工作 */
+  { id: 'biz-company', needs: ['在', '一', '间', '公司', '工作'], make(p) {
+      const s = pickSubject(p), biz = p.pick('biz');
+      if (!s || !biz) return null;
+      return {
+        zh: [...s.z, '在', '一', '间', biz.z, '公司', '工作'],
+        pt: `${cap(s.pt)} ${ptVerb('trabalhar', s.n)} numa empresa ${biz.pt}`,
+        en: `${cap(s.en)} ${enVerb('work', s.n3)} at a ${biz.en} company`,
+      };
+    } },
 ];
 
 
@@ -1332,12 +2032,21 @@ function listenIndex() {
    in it, so on its own it cannot make a sentence at all.  Its scope
    therefore borrows exam 1 for the grammar and then insists that every
    phrase contain at least one exam 2 word — which is what "practise
-   exam 2" actually means. */
+   exam 2" actually means.  Exam 3 is the same arrangement one deck
+   further along.
+
+   So a scope reaches *backwards* and never forwards: the decks are in
+   the order they were taught, and an exam borrows every one up to and
+   including its own.  Forwards would be worse than untidy — it would
+   put exam 3's colours and locators into an exam 2 drill, for a student
+   who has not met them yet. */
 function listenScope(scope) {
   const all = Object.keys(FLASHCARD_DECKS);
   if (scope === 'both')   return { decks: all, focus: null };
   if (scope === 'prova1') return { decks: ['prova1'], focus: null };
-  return { decks: all, focus: scope };
+  const taught = all.indexOf(scope);
+  if (taught < 0) return { decks: all, focus: null };   // unknown scope: everything
+  return { decks: all.slice(0, taught + 1), focus: scope };
 }
 
 /* All the generator's randomness goes through here, so it can be pinned to
@@ -1387,6 +2096,18 @@ function listenPool(scope) {
       }
     }
 
+    /* "About this exam" means a word the exam *introduced*, not one its
+       sheet happens to repeat.  The exam 3 sheet re-lists 吃饭 睡觉 足球
+       from exam 1 and 上班 办公室 很多 也 附近 from exam 2, and counting
+       those spent about one exam 3 phrase in eight on vocabulary the
+       student has already drilled twice.  Exams 1 and 2 share no word at
+       all, so this is exactly the rule they were already getting. */
+    const earlier = new Set(decks.filter(d => d !== focus));
+    const introduces = t => {
+      const hit = index.get(t);
+      return !!hit && hit.decks.has(focus) && ![...hit.decks].some(d => earlier.has(d));
+    };
+
     listenPoolCache.set(scope, {
       word: h => words.get(h) || null,
       pick: role => {
@@ -1395,7 +2116,7 @@ function listenPool(scope) {
       },
       all: [...words.values()],
       /* No focus deck ⇒ every phrase counts */
-      onTopic: tokens => !focus || tokens.some(t => index.get(t)?.decks.has(focus)),
+      onTopic: tokens => !focus || tokens.some(introduces),
     });
   }
   return listenPoolCache.get(scope);
