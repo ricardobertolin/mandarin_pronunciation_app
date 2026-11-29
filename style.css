@@ -1644,16 +1644,29 @@ body.tx-open { overflow: hidden; }
 .ls-verdict--bad  { color: var(--color-wrong); }
 
 /* Every line of the result is clamped, which is what makes the slot's
-   height a fixed number rather than a function of the phrase. */
+   height a fixed number rather than a function of the phrase.
+
+   Three lines, not two.  lsFit() measures the worst case *through* this
+   clamp, so the clamp — not the measurement — is what actually bounds
+   the slot, and anything past it is cut without trace: the pinyin of a
+   long phrase lost its tail, and the Portuguese gloss lost a whole line
+   on a narrow phone.  A clamp costs no height when the text does not
+   reach it, so raising it changes nothing for the phrases that already
+   fitted and gives the rest the line they were missing.  The generator
+   caps a phrase at LISTEN_MAX_WIDTH, which is what keeps three enough. */
 .ls-zh,
 .ls-py,
 .ls-gloss__text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
 }
+
+/* Pinyin is the longest line of the four and the one that overflowed
+   first, so it is allowed to break a syllable rather than be cut. */
+.ls-py { overflow-wrap: break-word; }
 
 .ls-zh {
   margin-top: 10px;

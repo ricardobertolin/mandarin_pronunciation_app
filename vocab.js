@@ -7,11 +7,14 @@
    吃, at the end of prova3 — the sheet teaches 吃饭 and then 早饭/午饭/晚饭,
    and 吃早饭 is the chapter-2 pattern those three nouns exist for.
 
-   Eight prova3 entries are words exam 1 or exam 2 already carded: 吃饭 睡觉
-   足球 (exam 1) and 上班 办公室 很多 也 附近 (exam 2).  They are kept, because
-   a deck named "Exam 3 Review" has to be the revision sheet and nothing less;
-   the gloss is the one the prova3 sheet gives.  The listening drill indexes
-   hanzi → decks, so a word in two decks simply belongs to both. */
+   A deck only ever carries what is new in it.  The prova3 sheet re-lists
+   吃饭 睡觉 足球 from exam 1 and 上班 办公室 很多 也 附近 from exam 2, and
+   those eight are left out here: a word is carded once, by the exam that
+   introduced it, so "Exam 3" is 109 cards of exam 3 rather than 117 with
+   eight you have already ticked off twice.  (The sheet also repeats 起床
+   洗澡 出门 between its own chapters 1 and 2; one card each.)
+   Nothing is lost in the listening drill, which reaches back through the
+   earlier decks for grammar — see listenScope in phrases.js. */
 const FLASHCARD_DECKS = {
   "prova1": [
     {
@@ -1339,22 +1342,10 @@ const FLASHCARD_DECKS = {
       "en": "brush one's teeth"
     },
     {
-      "hanzi": "吃饭",
-      "pinyin": "Chīfàn",
-      "pt": "comer / fazer refeição",
-      "en": "eat / have a meal"
-    },
-    {
       "hanzi": "出门",
       "pinyin": "Chūmén",
       "pt": "sair de casa",
       "en": "leave the house"
-    },
-    {
-      "hanzi": "上班",
-      "pinyin": "Shàngbān",
-      "pt": "ir trabalhar",
-      "en": "go to work"
     },
     {
       "hanzi": "回家",
@@ -1367,12 +1358,6 @@ const FLASHCARD_DECKS = {
       "pinyin": "Xǐzǎo",
       "pt": "tomar banho",
       "en": "take a shower"
-    },
-    {
-      "hanzi": "睡觉",
-      "pinyin": "Shuìjiào",
-      "pt": "dormir",
-      "en": "sleep"
     },
     {
       "hanzi": "号",
@@ -1391,12 +1376,6 @@ const FLASHCARD_DECKS = {
       "pinyin": "Nián",
       "pt": "ano",
       "en": "year"
-    },
-    {
-      "hanzi": "办公室",
-      "pinyin": "Bàngōngshì",
-      "pt": "escritório",
-      "en": "office"
     },
     {
       "hanzi": "健身房",
@@ -1505,12 +1484,6 @@ const FLASHCARD_DECKS = {
       "pinyin": "Wǎngqiú",
       "pt": "tênis",
       "en": "tennis"
-    },
-    {
-      "hanzi": "足球",
-      "pinyin": "Zúqiú",
-      "pt": "futebol",
-      "en": "football"
     },
     {
       "hanzi": "排球",
@@ -1765,18 +1738,6 @@ const FLASHCARD_DECKS = {
       "en": "wash the car"
     },
     {
-      "hanzi": "很多",
-      "pinyin": "Hěnduō",
-      "pt": "muito (grande quantidade)",
-      "en": "a lot of"
-    },
-    {
-      "hanzi": "也",
-      "pinyin": "Yě",
-      "pt": "também",
-      "en": "also"
-    },
-    {
       "hanzi": "贸易",
       "pinyin": "Màoyì",
       "pt": "comércio",
@@ -1925,12 +1886,6 @@ const FLASHCARD_DECKS = {
       "pinyin": "Xī",
       "pt": "oeste",
       "en": "west"
-    },
-    {
-      "hanzi": "附近",
-      "pinyin": "Fùjìn",
-      "pt": "perto",
-      "en": "nearby"
     },
     {
       "hanzi": "里面",

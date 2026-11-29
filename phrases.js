@@ -353,11 +353,13 @@ const LISTEN_WORDS = {
   '电脑':   { r: 'thing count buyable usable', mw: '台', g: 'm', pt: 'computador', ptp: 'computadores', en: 'computer',  enp: 'computers' },
   '电视':   { r: 'thing count watchable',      mw: '台', g: 'f', pt: 'televisão',  ptp: 'televisões',  en: 'television', enp: 'televisions' },
   '手机':   { r: 'thing count buyable usable', mw: '台', g: 'm', pt: 'celular',    ptp: 'celulares',   en: 'mobile phone', enp: 'mobile phones' },
-  '冰箱':   { r: 'thing count buyable',        mw: '台', g: 'f', pt: 'geladeira',  ptp: 'geladeiras',  en: 'fridge',     enp: 'fridges' },
-  '洗衣机': { r: 'thing count buyable usable', mw: '台', g: 'f', pt: 'máquina de lavar', ptp: 'máquinas de lavar', en: 'washing machine', enp: 'washing machines' },
+  /* hollow: has an inside, so 里面 and 外面 can point at it — "dentro da
+     geladeira" works where "fora do interruptor" does not. */
+  '冰箱':   { r: 'thing count buyable', hollow: true, mw: '台', g: 'f', pt: 'geladeira', ptp: 'geladeiras', en: 'fridge', enp: 'fridges' },
+  '洗衣机': { r: 'thing count buyable usable', hollow: true, mw: '台', g: 'f', pt: 'máquina de lavar', ptp: 'máquinas de lavar', en: 'washing machine', enp: 'washing machines' },
   '照相机': { r: 'thing count buyable usable', mw: '台', g: 'f', pt: 'câmera',     ptp: 'câmeras',     en: 'camera',     enp: 'cameras' },
-  '车子':   { r: 'thing count buyable',        mw: '辆', g: 'm', pt: 'carro',      ptp: 'carros',      en: 'car',        enp: 'cars' },
-  '床':     { r: 'thing count buyable fixture', mw: '张', g: 'f', pt: 'cama',      ptp: 'camas',       en: 'bed',        enp: 'beds' },
+  '车子':   { r: 'thing count buyable', hollow: true, mw: '辆', g: 'm', pt: 'carro', ptp: 'carros', en: 'car', enp: 'cars' },
+  '床':     { r: 'thing count buyable',        mw: '张', g: 'f', pt: 'cama',       ptp: 'camas',       en: 'bed',        enp: 'beds' },
   '小狗':   { r: 'thing count buyable likeable', mw: '只', g: 'm', animal: true, pt: 'cachorrinho', ptp: 'cachorrinhos', en: 'puppy', enp: 'puppies' },
   '狗':     { r: 'thing count buyable likeable', mw: '只', g: 'm', animal: true, pt: 'cachorro', ptp: 'cachorros', en: 'dog', enp: 'dogs' },
   '猫':     { r: 'thing count buyable likeable', mw: '只', g: 'm', animal: true, pt: 'gato',     ptp: 'gatos',     en: 'cat', enp: 'cats' },
@@ -475,13 +477,19 @@ const LISTEN_WORDS = {
   /* ── Intransitive verbs ───────────────────────────────────────
      vi2   = also makes sense after a place ("他在公司工作")
      skill = something 会 can mean "knows how to" */
-  /* routine · joint · prog: the exam 3 buckets.  routine = something you
-     do at an hour of the day, joint = something you can do 跟…一起 or
-     自己, prog = something 在 can catch you in the middle of. */
-  '睡觉': { r: 'vi vi2 routine prog still', pt: 'dormir',  en: 'sleep' },
+  /* routine · joint · still: the exam 3 buckets.  routine = something you
+     do at an hour of the day, joint = something you can do 跟…一起 or 自己,
+     still = something you can go on doing 坐着 or 躺着.
+     The fourth bucket, `prog`, is deliberately NOT here: 在 + V is exam 3's
+     progressive, and every template that uses it is gated only by 在 —
+     which exam 2 cards as "em, estar em".  Letting an exam 1 verb into
+     `prog` would put "eles estão comendo" in the exam 2 drill, a tense
+     that exam has not met.  So `prog` is spelled only on exam 3's own
+     verbs, further down, and self-gates. */
+  '睡觉': { r: 'vi vi2 routine still', pt: 'dormir',  en: 'sleep' },
   '开车': { r: 'vi skill', pt: 'dirigir',  en: 'drive' },
-  '做饭': { r: 'vi skill joint prog', pt: 'cozinhar', en: 'cook' },
-  '吃饭': { r: 'vi vi2 routine joint prog still', pt: 'comer', en: 'eat' },
+  '做饭': { r: 'vi skill joint', pt: 'cozinhar', en: 'cook' },
+  '吃饭': { r: 'vi vi2 routine joint still', pt: 'comer', en: 'eat' },
   '工作': { r: 'vi vi2', pt: 'trabalhar',  en: 'work' },
   '玩':   { r: 'vi vi2', pt: 'brincar',    en: 'play' },
   '学习': { r: 'vi vi2 v va', obj: 'language', pt: 'estudar', en: 'study', ptArt: '', enArt: '' },
@@ -615,7 +623,7 @@ const LISTEN_WORDS = {
      exam 1–2 patterns reach them (这个镜子很新, 我的枕头很新); the three
      that are part of the room are not, because 我有门 is not a sentence
      anyone has a use for. */
-  '衣柜':   { r: 'thing count buyable fixture', mw: '个', g: 'm', pt: 'guarda-roupa', ptp: 'guarda-roupas', en: 'wardrobe', enp: 'wardrobes' },
+  '衣柜':   { r: 'thing count buyable fixture', hollow: true, mw: '个', g: 'm', pt: 'guarda-roupa', ptp: 'guarda-roupas', en: 'wardrobe', enp: 'wardrobes' },
   '时钟':   { r: 'thing count buyable fixture', mw: '个', g: 'm', pt: 'relógio',   ptp: 'relógios',   en: 'clock',  enp: 'clocks' },
   '镜子':   { r: 'thing count buyable fixture', mw: '个', g: 'm', pt: 'espelho',   ptp: 'espelhos',   en: 'mirror', enp: 'mirrors' },
   '枕头':   { r: 'thing count buyable fixture', mw: '个', g: 'm', pt: 'travesseiro', ptp: 'travesseiros', en: 'pillow', enp: 'pillows' },
@@ -1878,8 +1886,15 @@ const LISTEN_TEMPLATES = [
   /* 镜子在门旁边 — Chinese puts the locator last, both translations
      put it first, and nothing else about the sentence moves */
   { id: 'loc-thing', needs: ['在'], make(p) {
-      const a = pickObject(p), b = pickObject(p), l = p.pick('loc');
-      if (!a || !b || !l || a.z === b.z || l.far) return null;
+      /* The thing being placed is a `thing` — something that could be
+         somewhere else.  The landmark may also be a fixture, because a
+         door is what you locate things against, not something you
+         locate: 门在枕头后面 has it exactly backwards. */
+      const a = p.pick('thing'), b = pickObject(p), l = p.pick('loc');
+      if (!a || !b || !l || a.z === b.z || a.noColor || l.far) return null;
+      /* 照相机在开关外面 — only something with an inside can be gone inside
+         of, or stood outside of */
+      if (l.inner && !b.hollow) return null;
       return {
         zh: [a.z, '在', b.z, l.z],
         pt: `${cap(ptThe(a))} está ${ptLoc(l, b)}`,
@@ -1927,10 +1942,12 @@ const LISTEN_TEMPLATES = [
 
   /* 我的镜子在哪里？ — the exam 2 question, asked of a thing */
   { id: 'where-thing', needs: ['在哪里'], make(p) {
-      const ps = p.pick('poss'), o = p.pick('thing');
-      /* `thing` rather than pickObject: 我的门在哪里 asks after a door you
-         are standing in front of. */
-      if (!ps || !o || o.noColor) return null;
+      const ps = p.pick('poss'), o = p.pick('fixture');
+      /* A fixture you own, so neither 我的门在哪里 — asked of a door you are
+         standing in front of — nor 我的笔在哪里, which is exam 2's own
+         在哪里 and belongs to exam 2's drill, not this one.  `ptp` is what
+         tells the two apart: only the ownable fixtures have a plural. */
+      if (!ps || !o || !o.ptp) return null;
       return {
         q: true,
         zh: [ps.z, o.z, '在哪里'],
